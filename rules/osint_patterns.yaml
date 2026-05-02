@@ -1,0 +1,111 @@
+# OsintKit — OSINT patterns and reference data
+
+metadata:
+  version: "1.0.0"
+  updated: "2026-05-01"
+
+# ── Email patterns by company type ────────────────────────────────────────
+email_patterns:
+  common:
+    - "{first}.{last}@{domain}"
+    - "{first}{last}@{domain}"
+    - "{f}{last}@{domain}"
+    - "{first}_{last}@{domain}"
+    - "{first}@{domain}"
+    - "{last}@{domain}"
+  generic_mailboxes:
+    - "info@{domain}"
+    - "admin@{domain}"
+    - "support@{domain}"
+    - "security@{domain}"
+    - "abuse@{domain}"
+    - "noreply@{domain}"
+    - "contact@{domain}"
+    - "hello@{domain}"
+    - "dev@{domain}"
+    - "api@{domain}"
+    - "it@{domain}"
+    - "hr@{domain}"
+    - "legal@{domain}"
+    - "billing@{domain}"
+
+# ── DKIM selectors to probe ────────────────────────────────────────────────
+dkim_selectors:
+  - default
+  - google
+  - mail
+  - dkim
+  - k1
+  - s1
+  - s2
+  - selector1
+  - selector2
+  - mandrill
+  - mailgun
+  - sendgrid
+  - amazonses
+  - pm
+  - zoho
+  - mimecast
+
+# ── SPF mechanisms ─────────────────────────────────────────────────────────
+spf_includes_by_provider:
+  google_workspace: "_spf.google.com"
+  microsoft_365: "spf.protection.outlook.com"
+  mailgun: "mailgun.org"
+  sendgrid: "sendgrid.net"
+  amazon_ses: "amazonses.com"
+  mailchimp: "servers.mcsv.net"
+  postmark: "spf.mtasv.net"
+  zendesk: "mail.zendesk.com"
+
+# ── Shodan InternetDB tags ─────────────────────────────────────────────────
+shodan_risk_tags:
+  - "vpn"
+  - "tor"
+  - "cloud"
+  - "honeypot"
+  - "self-signed"
+  - "eol-product"      # End-of-life software
+  - "compromised"
+
+# ── Security header grades ─────────────────────────────────────────────────
+security_headers_grading:
+  A_plus:
+    required:
+      - strict-transport-security  # max-age >= 1 year, includeSubDomains, preload
+      - content-security-policy
+      - x-content-type-options
+      - x-frame-options
+      - permissions-policy
+      - referrer-policy
+      - cross-origin-opener-policy
+      - cross-origin-resource-policy
+  A:
+    required:
+      - strict-transport-security
+      - content-security-policy
+      - x-content-type-options
+      - x-frame-options
+  B:
+    required:
+      - strict-transport-security
+      - x-content-type-options
+  F:
+    description: "None of the above present"
+
+# ── Common admin paths (BFLA) ──────────────────────────────────────────────
+admin_paths:
+  - /admin
+  - /admin/
+  - /api/admin
+  - /api/v1/admin
+  - /api/v2/admin
+  - /admin/users
+  - /admin/settings
+  - /management
+  - /internal
+  - /superadmin
+  - /api/internal
+  - /console
+  - /api/console
